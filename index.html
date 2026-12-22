@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<title>Android Online</title>
+<style>
+:root{color-scheme:dark;--bg:#10131b;--panel:#191e2a;--muted:#aab3c4;--line:#2b3445;--accent:#8db5ff;--good:#8fe0b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26334b 0,transparent 55%),var(--bg);color:#f5f7fb;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:clamp(20px,5vw,44px) 20px 40px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:34px}.logo{width:44px;height:44px;border:1px solid #46536b;border-radius:14px;display:grid;place-items:center;background:#202a3b;font-size:23px}
+h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.06;letter-spacing:-.05em;margin:0 0 12px}h2{font-size:1.1rem;margin:0 0 8px}.sub{color:var(--muted);max-width:590px;margin:0 0 26px}
+.panel{background:linear-gradient(145deg,#1d2534,#171c27);border:1px solid var(--line);border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 18px 55px #0003}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.btn{appearance:none;border:1px solid #536783;background:#dce9ff;color:#101827;border-radius:13px;padding:13px 18px;font:700 15px system-ui;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}.btn.secondary{background:#242e3f;color:#edf3ff;border-color:#3b4a62}
+.steps{display:grid;gap:14px;counter-reset:step}.step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}.step:before{counter-increment:step;content:counter(step);width:30px;height:30px;border-radius:10px;background:#2b3a52;color:#d9e8ff;display:grid;place-items:center;font-weight:700}.muted{color:var(--muted)}.notice{border-left:3px solid #e0b66c;padding:10px 0 10px 14px;color:#d7ddec}.tag{display:inline-block;border:1px solid #3a5b4a;background:#172a22;color:var(--good);padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:13px}
+footer{font-size:13px;color:#8792a6;margin-top:28px}a{color:var(--accent)}@media(max-width:480px){.actions{display:grid}.btn{width:100%}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo" aria-hidden="true">▣</div><div><strong>ANDROID ONLINE</strong><div class="muted" style="font-size:12px">Remote Android workspace</div></div></header>
+<section>
+<span class="tag">PHONE IN THE CLOUD</span>
+<h1>A real Android phone,<br>in your browser.</h1>
+<p class="sub">Launch a cloud Android emulator and control it from Safari on your iPhone or any desktop browser. The Android runtime runs remotely—not on your device.</p>
+<div class="actions">
+<a class="btn" href="https://emuly.xyz" target="_blank" rel="noopener noreferrer">Open cloud Android ↗</a>
+<a class="btn secondary" href="https://github.com/codewarnab/emuly" target="_blank" rel="noopener noreferrer">Emuly project ↗</a>
+</div>
+</section>
+<section class="panel">
+<h2>First-time setup</h2>
+<div class="steps">
+<div class="step"><div><strong>Open Emuly</strong><div class="muted">Use the Open cloud Android button above.</div></div></div>
+<div class="step"><div><strong>Sign in with GitHub</strong><div class="muted">Emuly asks for Codespaces access so it can create and manage the remote Android environment.</div></div></div>
+<div class="step"><div><strong>Create and start a phone</strong><div class="muted">Wait for Android to finish booting, then open its browser control screen.</div></div></div>
+<div class="step"><div><strong>Use it from iPhone Safari</strong><div class="muted">Tap, swipe and type in the phone view. For the best experience, use landscape orientation when you need more room.</div></div></div>
+</div>
+</section>
+<section class="panel">
+<h2>About free usage</h2>
+<p class="muted">The website hosting this page can be free, but the Android runtime uses GitHub Codespaces compute and storage allowances. On GitHub Free, the published Emuly documentation describes about 30 hours per month on a 4-core machine. Usage is limited; the phone is not guaranteed to stay online 24/7 and may stop when the allowance is used or the Codespace is stopped.</p>
+<p class="notice">This page is a lightweight launch portal. It does not pretend to be an emulator: the actual Android screen and touch controls are provided by Emuly after you sign in. Never paste a GitHub access token into this page.</p>
+</section>
+<footer>Android Online · Single-file mobile-friendly portal · <a href="https://github.com/webdev99-cyber/android-online">Source code</a></footer>
+</main>
+</body>
+</html>
