@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: android-online
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    autoDeploy: true
