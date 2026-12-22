@@ -1,15 +1,26 @@
 # Android Online
 
-A browser-based remote Android workspace with a phone-sized touch interface. The frontend is a single self-contained `index.html`; the Android runtime is provided by a separately hosted emulator service.
+A single-file, mobile-friendly launch portal for a real Android emulator running remotely.
 
-## Current status
+## How it works
 
-This repository contains the web interface and deployment configuration. A real Android device requires a compatible remote emulator runtime and a reachable streaming/control endpoint. The interface does not pretend to be an emulator when that runtime is unavailable.
+- `index.html` is the complete frontend—no build step, framework, or client-side secret.
+- The **Open cloud Android** link opens [Emuly](https://emuly.xyz), which provisions Android in your own GitHub Codespaces account and provides the live screen/touch controls.
+- The page can be hosted as a free Render static site using `render.yaml`.
+
+The portal intentionally does not proxy or imitate the emulator. Emuly owns the actual Android runtime, GitHub sign-in, screen streaming, and input handling. A public proxy that exposes Emuly's self-host API would be unsafe: its self-host API is documented as unauthenticated and must be kept private.
 
 ## Deploy
 
-Deploy this repository as a Render web service using the included `render.yaml`. The app serves `index.html` and a small same-origin API gateway. Configure `EMULY_URL` only after you have a working Emuly instance and its documented public connection endpoint. Do not put provider tokens in `index.html`.
+1. Open the repository in Render and create a **Static Site** from this repo, or use the Blueprint in `render.yaml`.
+2. No build command or environment variables are required.
+3. Open the deployed URL on iPhone Safari and tap **Open cloud Android**.
 
-## Free-tier note
+## Free usage
 
-A persistent Android emulator is not realistically available 24/7 on a free web-hosting tier. GitHub Codespaces and other free compute allowances are limited and may stop when idle or when usage limits are reached.
+The portal hosting can be free. The Android runtime is separate and uses GitHub Codespaces allowances. Emuly's documentation describes approximately 30 hours/month on a 4-core machine for GitHub Free, subject to GitHub's current quotas and stopping/idle rules. It is not a guaranteed always-on free Android server.
+
+## Files
+
+- `index.html` — entire user-facing site.
+- `render.yaml` — Render static-site configuration.
